@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header th:fragment="cabecalho">
+    <div class="marca">✂ BARBEARIA</div>
+    <nav>
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin/agenda}">Agenda geral</a>
+            <a th:href="@{/balcao}">Agendar</a>
+            <a th:href="@{/servicos}">Valores</a>
+            <a th:href="@{/admin/servicos}">Serviços</a>
+            <a th:href="@{/admin/barbeiros}">Barbeiros</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('BARBEIRO')">
+            <a th:href="@{/barbeiro/agenda}">Minha agenda</a>
+            <a th:href="@{/balcao}">Agendar</a>
+            <a th:href="@{/servicos}">Valores</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('CLIENTE')">
+            <a th:href="@{/cliente/agendar}">Agendar corte</a>
+            <a th:href="@{/cliente/meus}">Meus agendamentos</a>
+        </th:block>
+        <form th:action="@{/logout}" method="post" class="form-sair">
+            <button type="submit">Sair</button>
+        </form>
+    </nav>
+</header>
+
+<div th:fragment="aviso">
+    <div th:if="${ok}" class="aviso ok" th:text="${ok}"></div>
+    <div th:if="${erro}" class="aviso erro" th:text="${erro}"></div>
+</div>
+
+</body>
+</html>

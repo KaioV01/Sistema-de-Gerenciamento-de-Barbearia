@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia - Serviços</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: cabecalho}"></header>
+<main>
+    <h2>Serviços</h2>
+    <p class="sub">Cadastre os serviços e seus preços.</p>
+    <div th:replace="~{fragments :: aviso}"></div>
+
+    <div class="card">
+        <table>
+            <tr><th>Serviço</th><th>Preço</th><th></th></tr>
+            <tr th:each="s : ${servicos}">
+                <td th:text="${s.nome}"></td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(s.preco, 1, 'POINT', 2, 'COMMA')}"></td>
+                <td>
+                    <form th:action="@{/admin/servicos/{id}/excluir(id=${s.id})}" method="post">
+                        <button type="submit" class="btn-sm btn-del">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Novo serviço</h2>
+        <form th:action="@{/admin/servicos}" method="post">
+            <label>Nome</label>
+            <input name="nome" required>
+            <label>Preço (R$)</label>
+            <input type="number" name="preco" step="0.01" min="0.01" required>
+            <button type="submit">Cadastrar serviço</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

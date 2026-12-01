@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia - Agendar</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: cabecalho}"></header>
+<main>
+    <h2>Agendar corte</h2>
+    <p class="sub">Escolha o serviço, o barbeiro e o horário.</p>
+    <div th:replace="~{fragments :: aviso}"></div>
+
+    <div class="card">
+        <form th:action="@{/cliente/agendar}" method="post">
+            <label>Serviço</label>
+            <select name="servicoId" required>
+                <option th:each="s : ${servicos}" th:value="${s.id}"
+                        th:text="${s.nome} + ' - R$ ' + ${#numbers.formatDecimal(s.preco, 1, 'POINT', 2, 'COMMA')}"></option>
+            </select>
+
+            <label>Barbeiro</label>
+            <select name="barbeiroId" required>
+                <option th:each="b : ${barbeiros}" th:value="${b.id}" th:text="${b.nome}"></option>
+            </select>
+
+            <label>Data e hora</label>
+            <input type="datetime-local" name="dataHora" th:min="${minimo}" required>
+
+            <button type="submit">Confirmar agendamento</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

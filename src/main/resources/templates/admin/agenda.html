@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia - Agenda geral</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: cabecalho}"></header>
+<main>
+    <h2>Agenda geral</h2>
+    <p class="sub">Todos os agendamentos da barbearia.</p>
+    <div th:replace="~{fragments :: aviso}"></div>
+
+    <p class="resumo">Faturamento (atendimentos concluídos):
+        <strong th:text="'R$ ' + ${#numbers.formatDecimal(faturamento, 1, 'POINT', 2, 'COMMA')}"></strong>
+    </p>
+
+    <div class="card">
+        <p class="vazio" th:if="${#lists.isEmpty(agendamentos)}">Nenhum agendamento.</p>
+        <table th:unless="${#lists.isEmpty(agendamentos)}">
+            <tr>
+                <th>Data/Hora</th><th>Cliente</th><th>Barbeiro</th><th>Serviço</th><th>Valor</th><th>Status</th><th></th>
+            </tr>
+            <tr th:each="a : ${agendamentos}">
+                <td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${a.cliente.nome}"></td>
+                <td th:text="${a.barbeiro.nome}"></td>
+                <td th:text="${a.servico.nome}"></td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(a.servico.preco, 1, 'POINT', 2, 'COMMA')}"></td>
+                <td><span th:class="'badge st-' + ${a.status}" th:text="${a.status}"></span></td>
+                <td>
+                    <form th:if="${a.status.name() == 'AGENDADO'}"
+                          th:action="@{/admin/agenda/{id}/cancelar(id=${a.id})}" method="post">
+                        <button type="submit" class="btn-sm btn-del">Cancelar</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</main>
+</body>
+</html>

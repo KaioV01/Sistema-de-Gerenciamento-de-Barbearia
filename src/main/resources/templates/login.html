@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia - Login</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body class="login">
+<div class="caixa">
+    <h1>✂ BARBEARIA</h1>
+    <p>Acesse o sistema</p>
+
+    <div th:if="${param.error}" class="aviso erro">E-mail ou senha incorretos.</div>
+    <div th:if="${param.logout}" class="aviso ok">Você saiu do sistema.</div>
+    <div th:if="${ok}" class="aviso ok" th:text="${ok}"></div>
+
+    <form th:action="@{/login}" method="post">
+        <label>E-mail</label>
+        <input type="email" name="username" required autofocus>
+        <label>Senha</label>
+        <input type="password" name="password" required>
+        <button type="submit">Entrar</button>
+    </form>
+    <p class="rodape">Não tem conta? <a th:href="@{/registro}">Cadastre-se</a></p>
+</div>
+</body>
+</html>

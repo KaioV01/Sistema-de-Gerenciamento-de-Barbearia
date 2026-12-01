@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia - Cadastro</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body class="login">
+<div class="caixa">
+    <h1>✂ BARBEARIA</h1>
+    <p>Crie sua conta de cliente</p>
+
+    <div th:if="${erro}" class="aviso erro" th:text="${erro}"></div>
+
+    <form th:action="@{/registro}" method="post">
+        <label>Nome</label>
+        <input name="nome" required autofocus>
+        <label>E-mail</label>
+        <input type="email" name="email" required>
+        <label>Telefone</label>
+        <input name="telefone" placeholder="(84) 99999-9999">
+        <label>Senha (mínimo 6 caracteres)</label>
+        <input type="password" name="senha" minlength="6" required>
+        <button type="submit">Criar conta</button>
+    </form>
+    <p class="rodape">Já tem conta? <a th:href="@{/login}">Entrar</a></p>
+</div>
+</body>
+</html>

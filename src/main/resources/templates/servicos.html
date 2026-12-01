@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barbearia - Valores</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: cabecalho}"></header>
+<main>
+    <h2>Valores</h2>
+    <p class="sub">Edite o nome e o preço dos serviços e clique em Salvar.</p>
+    <div th:replace="~{fragments :: aviso}"></div>
+
+    <div class="card" th:each="s : ${servicos}">
+        <form th:action="@{/servicos/{id}/editar(id=${s.id})}" method="post" class="linha-edicao">
+            <div>
+                <label>Serviço</label>
+                <input name="nome" th:value="${s.nome}" required>
+            </div>
+            <div>
+                <label>Preço (R$)</label>
+                <input type="number" name="preco" step="0.01" min="0.01" th:value="${s.preco}" required>
+            </div>
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

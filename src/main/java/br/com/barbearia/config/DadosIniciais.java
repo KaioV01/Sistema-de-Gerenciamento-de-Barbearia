@@ -27,10 +27,10 @@ public class DadosIniciais implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (usuarios.count() == 0) {
-            usuarios.save(new Usuario("Administrador", "admin@barbearia.com", encoder.encode("admin123"), "(84) 90000-0000", Perfil.ADMIN));
-            usuarios.save(new Usuario("João", "joao@barbearia.com", encoder.encode("barbeiro123"), "(84) 91111-1111", Perfil.BARBEIRO));
-            usuarios.save(new Usuario("Junin", "junin@barbearia.com", encoder.encode("barbeiro123"), "(84) 92222-2222", Perfil.BARBEIRO));
-            usuarios.save(new Usuario("Cliente Teste", "cliente@teste.com", encoder.encode("cliente123"), "(84) 93333-3333", Perfil.CLIENTE));
+            usuarios.save(new Usuario("Administrador", "admin@barbearia.com", encoder.encode("Main@123"), "(84) 90000-0000", Perfil.ADMIN));
+            usuarios.save(new Usuario("João", "joao@barbearia.com", encoder.encode("B@rbeir01"), "(84) 91111-1111", Perfil.BARBEIRO));
+            usuarios.save(new Usuario("Junin", "junin@barbearia.com", encoder.encode("B@rbeiro02"), "(84) 92222-2222", Perfil.BARBEIRO));
+            usuarios.save(new Usuario("Cliente Teste", "cliente@teste.com", encoder.encode("11223344"), "(84) 93333-3333", Perfil.CLIENTE));
         }
         if (servicos.count() == 0) {
             servicos.save(new Servico("Corte de cabelo", new BigDecimal("30.00")));
